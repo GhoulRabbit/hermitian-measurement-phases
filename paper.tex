@@ -1,0 +1,243 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=25mm,vmargin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Times New Roman}
+\setmathfont{texgyretermes-math.otf}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\RV}{V}
+\newcommand{\loads}{\boldsymbol d}
+\DeclareMathOperator{\supp}{supp}
+\hypersetup{pdftitle={Cycle phases and diminishing returns of Gaussian measurements},pdfauthor={Zirun Nie}}
+\begin{document}
+\begin{center}
+{\fontsize{19bp}{23bp}\selectfont\bfseries Cycle phases and diminishing returns of Gaussian measurements\par}
+\vspace{5pt}{\large Zirun Nie\par}Qiuzhen College, Tsinghua University\par
+10 December 2026 \quad Version 1.0
+\end{center}
+
+\noindent\textbf{Abstract.}
+Which phases on a complex Gaussian precision graph force additional coordinate observations to give diminishing reductions of posterior variance? We prove that the answer, uniformly over edge magnitudes and diagonals, is nonnegative real gain around every simple cycle, with gains taken from the negative off-diagonal precision. A cycle violating this condition gives a strictly diagonally dominant counterexample for unweighted trace and two exact observations. The same phase condition guarantees alternating differences of every order for noisy and exact observations and every completely monotone spectral loss. For a fixed matrix we give a finite all-orders test using sums of Hamiltonian cycle weights on vertex subsets. Its analytic counterpart requires target-variance derivatives only through order \(n-1\) in dimension \(n\). The order is sharp even for arbitrarily well-conditioned precisions. We construct examples in every dimension in which all lower-order comparisons hold at every diagonal load.
+
+\section{Two observations and a cycle}
+Observing a coordinate of a Gaussian vector decreases posterior uncertainty. A stronger demand is that an observation should help less after more coordinates have been observed. For real precision matrices a familiar sufficient condition is the existence of coordinate sign changes that make all off-diagonal entries nonpositive. For complex coordinates, changing the phase of each coordinate preserves every posterior variance, and a product of phases around a cycle survives every such change. A triangle with cycle gain \(i\) already raises a question. Repeated trips around it give both positive and negative real weights. Do these weights produce a reversal of diminishing returns?
+
+Let \(V=\{1,\ldots,n\}\). Write the Hermitian positive definite precision as
+\[
+ Q=\diag(q_1,\ldots,q_n)-H,\qquad H_{ii}=0,\qquad
+ H_{ij}=a_{ij}g_{ij}\quad (ij\in E).
+\]
+Here \(E\) is the edge set of a simple undirected graph, \(a_{ij}=a_{ji}>0\), and \(g_{ji}=\overline{g_{ij}}\) has modulus one. Other off-diagonal entries vanish. The gain \(g(C)\) of an oriented cycle is the product of its successive gains. Reversing the cycle conjugates the product. A realization of a phase pattern \((E,g)\) can vary all the positive edge magnitudes and the real diagonal, subject to positive definiteness.
+
+The set \(T\subseteq V\) comprises the coordinates remaining after exact observations. For independent coordinate observations of a proper complex Gaussian with precision \(Q\), let \(d_i\geq0\) be the total added noise precision at \(i\). Conditioning and multiplication of Gaussian densities give the conditional precision
+\[
+ Q_T(\loads)= Q[T]+\diag(d_i:i\in T).
+\]
+For a function \(f\) on the positive real axis and a target \(j\), set
+\[
+ L_{j,f}(T,\loads)=
+ \begin{cases}
+ [f(Q_T(\loads))]_{jj},&j\in T,\\
+ 0,&j\notin T.
+ \end{cases}
+\]
+For \(f(x)=1/x\) this is the target's posterior variance. A diagonal target weight takes a nonnegative linear combination of these losses. The unweighted trace gives every target weight one.
+
+For disjoint \(A,T\), define the mixed difference in the remaining set by
+\[
+ \Delta_A L(T,\loads)=
+ \sum_{B\subseteq A}(-1)^{|A|-|B|}L(T\cup B,\loads).
+\]
+A real set function is supermodular exactly when all two-coordinate differences are nonnegative. Taking complements preserves that inequality. Thus trace supermodularity in the remaining set expresses diminishing reductions from exact observations. In the load variables, nonnegative mixed second partial derivatives give diminishing reductions for noisy observations by integration over a rectangle. Repeated observations at one coordinate are allowed.
+
+We call the following the all-orders inequalities, for each multi-index \(\alpha\) of nonnegative integers and every disjoint \(A,T\):
+\begin{equation}
+ (-1)^{|\alpha|}\partial_{\loads}^{\alpha}
+       \Delta_A L_{j,f}(T,\loads)\ \geq\ 0 .
+ \label{eq:orders}
+\end{equation}
+Our functions \(f\) are completely monotone, meaning that \(f\) is smooth on \((0,\infty)\) and \((-1)^k f^{(k)}\geq0\) for every \(k\geq0\). Examples include \(x^{-p}\) for all \(p>0\) and \(e^{-tx}\) for \(t\geq0\).
+
+\begin{theorem}[The phase criterion]\label{th:phase}
+For a complex phase pattern the following statements are equivalent.
+\begin{enumerate}
+\item Every simple cycle of length at least three satisfies \(\Rea g(C)\geq0\).
+\item For every strictly diagonally dominant positive definite realization, \(T\mapsto\tr Q[T]^{-1}\), with value zero at the empty set, is supermodular.
+\item Every positive definite realization obeys \eqref{eq:orders} for every target and every completely monotone \(f\).
+\end{enumerate}
+If the first condition fails, two adjacent vertices of a violating cycle can serve as the two coordinates of a strict unweighted trace reversal.
+\end{theorem}
+
+In particular the triangle of gain \(i\) satisfies all the inequalities. For real gains the condition reduces to product \(+1\) on each cycle of \(H\). The Simons workshop question of Fornace concerns real diagonally dominant matrices \cite[Problem 4.6]{amsel}. Colbrook gave the minimal real obstruction \cite{colbrook}. Jain, Seth and Tomar characterized the real signed support patterns and, for noisy repeated measurements, the individual real precisions \cite[Theorems 2.1 and 2.2]{jst}. Their two-endpoint elimination is the starting point of our converse. Friedland and Gaubert studied supermodular spectral functions of principal submatrices and proved inverse-power inequalities for \(M\)-matrices \cite{fg}. Here the closed half-plane, including its imaginary boundary, is essential. Section~\ref{sec:hierarchy} shows a further difference from real sign switching. A fixed complex precision can obey any prescribed finite number of sign conditions and fail at the very next order as the dimension grows.
+
+\section{A finite criterion for a fixed precision}\label{sec:fixed}
+For \(U\subseteq V\), \(|U|\geq2\), let \(h_U\) be the sum of weights of the oriented Hamiltonian cycles on \(U\), counted up to cyclic rotation. A cycle contributes the product of its entries of \(H\), including zero for a missing edge. For \(|U|=2\) this convention gives \(h_{\{i,j\}}=|H_{ij}|^2\). For longer cycles the two orientations give conjugates, so the sum is real.
+
+\begin{theorem}[Fixed precision and order cutoff]\label{th:fixed}
+For a fixed \(Q>0\), the following are equivalent.
+\begin{enumerate}
+\item \(h_U\geq0\) for every \(U\) with \(|U|\geq2\).
+\item The all-orders inequalities \eqref{eq:orders} hold for every target and every completely monotone \(f\).
+\item For every \(U\) with \(|U|\geq2\), choose a single \(j\in U\). Put \(A=U\setminus\{j\}\). The signed derivative
+\[
+ (-1)^{|A|}\partial_A L_{j,1/x}(V,\loads(t))
+\]
+is nonnegative for all sufficiently large \(t\), where \(\partial_A=\prod_{i\in A}\partial_{d_i}\) and \(d_i(t)=t-q_i\).
+\end{enumerate}
+In the third condition each derivative has order at most \(n-1\). The limit after multiplication by \(t^{2|U|}\) is exactly \(h_U\).
+\end{theorem}
+
+We need the squarefree coefficient criterion of Bernardoff \cite[Theorems 1--2 and Section 5]{bern}. We give a formal proof to keep track of the targets, coordinates and diagonal variables used below.
+
+\begin{lemma}[Coefficient positivity]\label{lem:poly}
+Give \(H+\diag(y_i)\) formal diagonal entries \(y_i\), and let \(Z=\diag(z_i)\). If all \(h_U\geq0\), then
+\[
+ -\log\det\bigl(I-Z(H+\diag(y_i))\bigr)
+\]
+has nonnegative coefficients in \(z_i,y_i\). Its coefficient at the squarefree monomial \(\prod_{i\in U}z_i\) is \(h_U\) for \(|U|\geq2\).
+\end{lemma}
+\begin{proof}
+Write \(z^U=\prod_{i\in U}z_i\) and set \(h_{\{i\}}=y_i\) in this proof. In the determinant, a nontrivial permutation cycle contributes a minus sign times its edge product. This follows by multiplying the sign \((-1)^{k-1}\) of a \(k\)-cycle by the \(k\) negative matrix entries it uses. A singleton chosen from the diagonal contributes \(-y_i z_i\). Group cycles on the same vertex set. The determinant is then
+\[
+ \sum_{\mathcal D}(-1)^{|\mathcal D|}\prod_{U\in\mathcal D} h_U z^U ,
+\]
+summed over collections of pairwise disjoint nonempty subsets.
+
+Replace \(h_Uz^U\) by a variable \(u_U\). For a finite family \(P\) of allowed subsets let \(D(P)\) denote the last polynomial restricted to \(P\). For \(a\in P\) set \(P'=P\setminus\{a\}\), and let \(F\subseteq P'\) consist of the sets disjoint from \(a\). Then \(D(P)=D(P')-u_aD(F)\). By induction, \(D(F)/D(P')\) has nonnegative coefficients. Indeed, the single-deletion ratio is
+\[
+ D(P')/D(P)=\bigl(1-u_aD(F)/D(P')\bigr)^{-1},
+\]
+and ratios for arbitrary deletions are products of single-deletion ratios. All denominators have constant term one, with \(D(\varnothing)=1\). The same induction, using
+\[
+ -\log D(P)=-\log D(P')-\log\bigl(1-u_aD(F)/D(P')\bigr),
+\]
+proves coefficientwise nonnegativity of \(-\log D(P)\). Substitution now gives the claim. Finally the formal trace identity
+\[
+ -\log\det(I-ZB)=\sum_{k\geq1}\frac1k\tr((ZB)^k)
+\]
+follows, for example, by differentiating after replacing \(Z\) by \(sZ\) and integrating in \(s\). In squarefree degree \(U\), only the closed walks which visit each vertex of \(U\) once occur. Division by \(|U|\) removes the choice of start.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:fixed}]
+Put \(B=H+\diag(y_i)\). Each \(\tr((ZB)^{k+1})/(k+1)\) is a homogeneous part in \(z\) of the series in Lemma~\ref{lem:poly}. Differentiation in \(y_j\) gives
+\begin{equation}
+ z_j[(ZB)^k]_{jj}
+   =\frac{1}{k+1}\,\partial_{y_j}\tr((ZB)^{k+1}).
+ \label{eq:mark}
+\end{equation}
+Its coefficients in \(z,y\) are nonnegative. Substituting \(z_i=\mathbf 1_{\{i\in T\}}\) gives \([B[T]^k]_{jj}\) when \(j\in T\), and zero otherwise, also for \(k=0\). Every monomial in \(z\) becomes the indicator that its support is contained in \(T\). All mixed forward differences of this indicator are nonnegative.
+
+Fix a bounded box of nonnegative loads. Choose \(s>0\) greater than all eigenvalues of \(Q_V(\loads)\) on the box. Set \(y_i=s-q_i-d_i\), which is nonnegative. The operator \(B[T]=sI-Q_T(\loads)\) has its spectrum in \([0,s-a]\), with \(a=\lambda_{\min}(Q)>0\), whenever \(T\) is nonempty. By the Laplace representation of completely monotone functions \cite[Theorem 1.4]{ssv},
+\[
+ f(sI-B[T])=\sum_{k\geq0}c_k B[T]^k,\qquad
+ c_k=\frac{(-1)^kf^{(k)}(s)}{k!}\geq0 .
+\]
+For clarity, if \(f(x)=\int_0^\infty e^{-xt}\,\mu(dt)\) then \(c_k=\int e^{-st}t^k\,\mu(dt)/k!\), and \(\sum_k c_k(s-a)^k=f(a)<\infty\). The series thus converges uniformly in operator norm. Each monomial in the nonnegative \(y_i\) has signed nonnegative mixed differences when the \(d_i\) increase and remain in the box. Combining this observation with the indicators proves the claimed signs for finite differences of each partial sum, and passage to the limit preserves the signs. Dividing load differences by their step sizes and letting the steps decrease to zero proves \eqref{eq:orders}. Smoothness follows from analytic spectral calculus on positive definite matrices, or from the same Laplace integral on a slightly larger box with spectrum bounded below by \(a/2\).
+
+The second condition implies the third. To recover the cycle sum, write \(\Sigma=(Q+\diag\loads)^{-1}\). The identity \(\partial_{d_i}\Sigma=-\Sigma e_i e_i^*\Sigma\) and the product rule give, for any labelled list \(i_1,\ldots,i_m\),
+\begin{equation}
+ (-1)^m\partial_{i_1}\cdots\partial_{i_m}\Sigma_{jj}
+ =\sum_{\pi\in\mathfrak S_m}
+ \Sigma_{j i_{\pi(1)}}\Sigma_{i_{\pi(1)} i_{\pi(2)}}\cdots
+ \Sigma_{i_{\pi(m)}j} .
+ \label{eq:deriv}
+\end{equation}
+Indices may repeat. Along the specified ray,
+\(\Sigma=(tI-H)^{-1}=t^{-1}I+t^{-2}H+O(t^{-3})\).
+If the list enumerates \(U\setminus\{j\}\), all the factors in every summand are off-diagonal. Multiplying by \(t^{2|U|}\) and taking the limit gives precisely the sum of cycles based at \(j\), namely \(h_U\). This proves the first condition.
+\end{proof}
+
+The squarefree test also supplies a direct finite answer to Sra's Problem 6.2 for complex Hermitian count kernels \cite{sra}. His closed-walk sums are the coefficients of \(-\log\det(I-ZK)\). They are all nonnegative exactly when the diagonal entries and the cycle sums \(h_U(K)\) are nonnegative. This application follows from Bernardoff's coefficient theorem. The target-variance derivative test and the phase-pattern converse concern separate measurement inequalities.
+
+\section{A strict obstruction on any bad cycle}
+\begin{proof}[Proof of Theorem~\ref{th:phase}]
+Under the first condition each pair of oppositely oriented cycles of length at least three contributes twice its positive magnitude times \(\Rea g(C)\). Thus every \(h_U\geq0\), and Theorem~\ref{th:fixed} gives the third condition. Summing over all targets for \(f(x)=1/x\) gives the second.
+
+For the converse, fix a simple cycle of negative real gain and mark the endpoints \(i,j\) of one edge. Initially keep only the edges of the cycle. After deleting this edge the remaining path can be switched by a diagonal unitary to have unit positive entries in \(H\). Give the closing edge the entry \(a e^{\mathrm i\theta}\) in \(H\), where \(a>0\) and \(\cos\theta<0\). Changing the orientation would conjugate that entry and preserve every formula below. The interior of the path is a nonempty set \(P\). Give it the real tridiagonal precision \(R=4I-A_P\), where \(A_P\) is the adjacency of its path, and let \(x=Q[P,i]\), \(y=Q[P,j]\) be minus the corresponding endpoint coordinate vectors. If \(|P|=1\), these are the same vector.
+
+The Neumann series of \(R^{-1}\) is entrywise positive by connectedness, and so is \(R^{-2}\). In particular
+\[
+ b=x^*R^{-1}y>0,\qquad k=x^*R^{-2}y>0 .
+\]
+Put \(c=b+a e^{\mathrm i\theta}\) and choose \(a\) large enough that \(\Rea c<0\). Set the two endpoint diagonal entries of \(Q\) to \(t+x^*R^{-1}x\) and \(t+y^*R^{-1}y\). After elimination of \(P\), their Schur complement is
+\[
+ S=\begin{pmatrix}t&-c\\-\overline c&t\end{pmatrix}.
+\]
+Define \(u=1+x^*R^{-2}x\), \(v=1+y^*R^{-2}y\), and \(F(T)=\tr Q[T]^{-1}\). The block inverse formula gives the trace added to \(F(P)\) by the two endpoints as
+\[
+ \tr\left(S^{-1}
+      \begin{pmatrix}u&k\\ k&v\end{pmatrix}\right)
+       =\frac{t(u+v)+2k\Rea c}{t^2-|c|^2}.
+\]
+Adding only \(i\) or only \(j\) gives \(u/t\) or \(v/t\), respectively. Consequently
+\begin{equation}
+ \Delta_{\{i,j\}}F(P)=
+ \frac{(u+v)|c|^2/t+2k\Rea c}{t^2-|c|^2}<0
+ \label{eq:obstruction}
+\end{equation}
+for all sufficiently large \(t\). The cycle matrix is then positive definite and strictly diagonally dominant. Add any other vertices as isolated positive diagonals. Restoring all omitted edges, including any chords, with their prescribed phases and sufficiently small positive magnitudes preserves strict diagonal dominance and the strict inequality by continuity. Undoing the unitary switching restores the original phases. This proves the converse.
+\end{proof}
+
+Exact observations are limits of noisy observations of precision tending to infinity. For the inverse this follows immediately by block elimination of the observed coordinates. Thus a strict reversal as in \eqref{eq:obstruction} also persists for sufficiently precise finite observations, with the coordinates outside the cycle conditioned on to the same precision if needed.
+
+For a fixed matrix there may be cancellation even when every magnitude is nonzero. Take four vertices, put \(H_{1j}=5\) for \(j>1\), and put \(H_{ij}=3+4\mathrm i\) for \(2\le i<j\le4\). Complete by Hermitian symmetry. Each triangle has positive real gain. The real part of the weight on \(1,2,3,4,1\) is \(-175\), while the other two unoriented Hamiltonian cycles have real weight \(625\) apiece. Thus \(h_V=2150\). Theorem~\ref{th:fixed} gives all-orders inequalities for every diagonal making this matrix a positive definite precision. Theorem~\ref{th:phase} gives a strict reversal at other magnitudes with exactly the same phases.
+
+\section{How late can a reversal first appear?}\label{sec:hierarchy}
+\begin{theorem}[Sharp order hierarchy]\label{th:hier}
+For every \(n\geq3\) there are strictly diagonally dominant Hermitian precisions on \(n\) coordinates, with condition number arbitrarily close to one, such that all targets satisfy \eqref{eq:orders} for \(f(x)=1/x\) whenever \(|A|+|\alpha|\leq n-2\). For one target a derivative of order \(n-1\) has the wrong sign. For the same target and the same precision an exact-observation difference of order \(n-1\) also has the wrong sign.
+\end{theorem}
+\begin{proof}
+Choose
+\[
+ \frac{\pi}{2n}<\theta<\frac{\pi}{2(n-1)}.
+\]
+On an oriented Hamiltonian cycle of the complete graph give \(H\) entries \(e^{\mathrm i\theta}\) in the forward direction. Give every chord the positive real entry \(\varepsilon\), and complete by conjugation. At \(\varepsilon=0\) the sum \(h_V=2\cos(n\theta)<0\). Choose \(\varepsilon>0\) small enough to keep it negative. All edges are present and each edge argument belongs to \(\{-\theta,0,\theta\}\).
+
+Take \(Q=M I-H\) and \(\Sigma=(Q+\diag\loads)^{-1}\). For \(X=\diag((M+d_i)^{-1})\), write \(x_i=X_{ii}\) and \(L=\max_i\sum_j|H_{ij}|\). If \(M>L\), then for \(i\ne j\),
+\[
+ \frac{\Sigma_{ij}}{x_ix_j}
+   = H_{ij}+[HXH+HXHXH+\cdots]_{ij},\qquad
+ \left|\frac{\Sigma_{ij}}{x_ix_j}-H_{ij}\right|
+ \leq \frac{L^2}{M-L}.
+\]
+This estimate holds on the whole loading orthant and on every principal restriction. Since all edges have positive magnitude, increasing \(M\) puts every off-diagonal covariance argument in \([-\theta-\eta,\theta+\eta]\), for any fixed \(\eta>0\). Choose \(\eta\) with \((n-1)(\theta+\eta)<\pi/2\). Every product of at most \(n-1\) such entries and positive diagonal entries has positive real part. In \eqref{eq:deriv} there are \(m+1\) factors. Reversal pairs the terms with their conjugates. This proves the signed derivative inequalities for every list of length \(m\leq n-2\), including lists with repeated indices.
+
+Integrating the derivatives yields the same signs for finite differences in the observation precisions. To include an exact observation, send its increment to infinity. Block inversion gives a zero-padded inverse on the remaining principal block. Mixed comparisons follow by taking these limits in the finite sum. Reversing from the observed set to the remaining set introduces one sign per exact difference. For comparisons which still involve derivatives one can first integrate over small rectangles in those load coordinates, pass to exact-observation limits, and then divide by the rectangle volumes and shrink them. This gives precisely \eqref{eq:orders} through the stated total order.
+
+Fix any target \(j\). The large-load limit in Theorem~\ref{th:fixed}, applied to \(U=V\), is \(h_V<0\). This gives the claimed derivative reversal. For an exact reversal, consider \(\Delta_{V\setminus\{j\}}L_{j,1/x}(\{j\},0)\). Expand each inverse \((M I-H[T])^{-1}\) in powers of \(H[T]/M\). Inclusion and exclusion keep exactly the closed walks based at \(j\) which visit every vertex. Their shortest possible length is \(n\) and their sum at length \(n\) is \(h_V\). Hence the difference is
+\[
+ M^{-n-1}h_V+O(M^{-n-2})<0
+\]
+for all sufficiently large \(M\). The error estimate follows from the convergent geometric series on the finitely many principal blocks. Finally the spectrum of \(Q\) lies in \([M-L,M+L]\), so its condition number tends to one.
+\end{proof}
+
+For \(n=4\) all pairs of noisy observations have diminishing returns at every baseline for every diagonal target weight, but three observations already give a strict third-order reversal. For growing \(n\), any fixed number of correct orders is compatible with failure at the next one. The distinction applies even arbitrarily close to independent coordinates in relative operator norm.
+
+\section{Exact finite checks}
+The accompanying program uses Gaussian integers for cycle products and principal determinants. It obtains every target variance as a ratio of two principal determinants. With path-edge magnitudes one, interior diagonal four and closing entry \(-3+4\mathrm i\) in \(H\), it recovers the rational value in \eqref{eq:obstruction} at every length from three through nine. The determinant computation uses no Schur elimination.
+
+For Theorem~\ref{th:hier} the program chooses a rational unit phase. It bounds each perturbed edge product relative to its unperturbed magnitude using \((1+\delta)^{n-1}-1\), where \(\delta\) is the uniform absolute edge error divided by the smallest edge magnitude. Requiring this bound to be smaller than \(\cos((n-1)\theta)\) certifies the lower-order signs for every load. In dimensions three through eight it separately checks all 3,018 nonempty exact lower-order differences at allowable bases for one target, and the six strict top-order reversals, by rational arithmetic.
+
+\section*{Acknowledgment}
+Zirun Nie asked for independent problems of substantial research weight and invited work beyond the earlier subjects. Astra, the GPT-6-family assistant in OpenAI Codex, selected the measurement-design problem, developed the phase criterion and the sharp hierarchy, compared prior results, wrote the exact checks and drafted the manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{amsel} N. Amsel et al., \href{https://arxiv.org/abs/2602.05394}{Linear systems and eigenvalue problems: open questions from a Simons workshop}, arXiv:2602.05394 (2026), Problem 4.6.
+\bibitem{bern} P. Bernardoff, \href{https://doi.org/10.3150/bj/1066418882}{Which negative multinomial distributions are infinitely divisible?}, \emph{Bernoulli} 9 (2003), 877--893.
+\bibitem{colbrook} M. J. Colbrook, \href{https://arxiv.org/abs/2607.19282}{Nystr\"om error beyond \(M\)-matrices: a minimal diagonally dominant obstruction}, arXiv:2607.19282 (2026).
+\bibitem{fg} S. Friedland and S. Gaubert, \href{https://arxiv.org/abs/1007.3478}{Submodular spectral functions of principal submatrices of a Hermitian matrix, extensions and applications}, \emph{Linear Algebra Appl.} 438 (2013), 3872--3884.
+\bibitem{jst} S. Jain, A. Seth and Y. Tomar, \href{https://arxiv.org/abs/2612.10331}{Signed precision graphs and diminishing returns of Gaussian measurements}, arXiv:2612.10331 (2026).
+\bibitem{ssv} R. L. Schilling, R. Song and Z. Vondra\v{c}ek, \href{https://doi.org/10.1515/9783110269338}{Bernstein Functions: Theory and Applications}, second ed., De Gruyter (2012).
+\bibitem{sra} S. Sra, \href{https://hexagonmath.org/2610.00730v1}{The Macdonald \((q,t)\)-permanent II: probability laws and their regions of validity}, Hexagon:2610.00730v1 (2026), Theorem 5.4 and Problem 6.2.
+\end{thebibliography}
+\end{document}

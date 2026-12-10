@@ -1,0 +1,14 @@
+K4 cancellation: negative cycle real part -175, total oriented cycle sum 2150.
+Cycle length 3: trace difference -3/25255088
+Cycle length 4: trace difference -704/55765603605
+Cycle length 5: trace difference -223/339947609400
+Cycle length 6: trace difference -475432/44279196417669609
+Cycle length 7: trace difference -133643/993837826689679140
+Cycle length 8: trace difference -2164352/2291913882889700673485
+Cycle length 9: trace difference -70868433/4819079199860969948635318
+Hierarchy n=3: b=3, edge scale=2, diagonal=20480, cycle sum=-5632, positive lower differences=4, top difference negative.
+Hierarchy n=4: b=4, edge scale=2, diagonal=282624, cycle sum=-1009104, positive lower differences=18, top difference negative.
+Hierarchy n=5: b=6, edge scale=2, diagonal=614400, cycle sum=-353840358, positive lower differences=64, top difference negative.
+Hierarchy n=6: b=7, edge scale=2, diagonal=1662976, cycle sum=-261529116122, positive lower differences=210, top difference negative.
+Hierarchy n=7: b=8, edge scale=2, diagonal=8650752, cycle sum=-211627907450746, positive lower differences=664, top difference negative.
+Hierarchy n=8: b=9, edge scale=2, diagonal=43646976, cycle sum=-206989747738294302, positive lower differences=2058, top difference negative.
